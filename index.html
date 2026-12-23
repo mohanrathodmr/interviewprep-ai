@@ -1,0 +1,619 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>InterviewPrep AI — Live voice interview practice for students</title>
+<meta name="description" content="Practice a real 10-12 minute voice interview with an AI HR. Category-wise and resume-based questions, English with Hindi support, anti-cheating checks and a score report. Built by Mohan Rathod.">
+<meta name="theme-color" content="#0b0b0d">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0b0b0d;--bg2:#101013;--panel:#141418;--panel2:#191920;--line:#26262e;--line2:#33333e;--text:#f2efe8;--muted:#a7a29a;--faint:#6f6b64;--gold:#c9a45c;--gold2:#e3c98a;--gold-ink:#171204;--good:#5fb878;--warn:#e0a63f;--bad:#e0655a;--radius:14px;--radius-s:10px;--font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--serif:"Fraunces",Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--font);line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--gold);color:var(--gold-ink)}a{color:var(--gold2)}button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:4px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(11,11,13,.92);backdrop-filter:blur(8px);z-index:50}
+.nav{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;color:var(--text);text-decoration:none}
+.logo .mark{width:30px;height:30px;border:1px solid var(--gold);border-radius:8px;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:16px}
+.nav nav{display:flex;gap:22px;align-items:center}.nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500}.nav nav a:hover{color:var(--text)}
+@media(max-width:640px){.nav nav a.hide-sm{display:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line2);background:var(--panel2);color:var(--text);padding:11px 20px;border-radius:var(--radius-s);font-size:15px;font-weight:600;text-decoration:none;transition:border-color .15s,background .15s;min-height:44px}
+.btn:hover{border-color:var(--gold)}.btn.primary{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}.btn.primary:hover{background:var(--gold2)}
+.btn:disabled{opacity:.45;cursor:not-allowed}.btn.small{padding:8px 14px;font-size:14px;min-height:38px}.btn.danger{border-color:#5a2e2a;color:#f0a49c}
+.hero{padding:64px 0 40px}.eyebrow{color:var(--gold);font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;margin-bottom:16px}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,6vw,56px);line-height:1.08;max-width:760px}h1 em{font-style:normal;color:var(--gold2)}
+.lede{color:var(--muted);font-size:clamp(16px,2.4vw,19px);max-width:640px;margin:20px 0 28px}
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}.hero-note{color:var(--faint);font-size:13.5px;margin-top:14px}
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--serif);font-weight:600;font-size:clamp(24px,4vw,32px);margin-bottom:8px}.sub{color:var(--muted);max-width:620px;margin-bottom:26px}
+.hr-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:640px){.hr-grid{grid-template-columns:1fr}}
+.hr-card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:left;color:var(--text);width:100%}
+.hr-card.selected{border-color:var(--gold)}.hr-card .row{display:flex;gap:16px;align-items:center}
+.avatar{width:72px;height:72px;border-radius:50%;flex:none;position:relative;overflow:hidden}
+.avatar.priya{background:linear-gradient(150deg,#e8cfa0,#b98d4f)}.avatar.arjun{background:linear-gradient(150deg,#d8d3c8,#8f8a7d)}
+.avatar svg{position:absolute;inset:0;width:100%;height:100%}
+.hr-card h3{font-size:18px}.hr-card .role{color:var(--gold2);font-size:13.5px;font-weight:600}
+.hr-card p{color:var(--muted);font-size:14.5px;margin-top:10px}.hr-card .sel{display:block;margin-top:14px;font-size:13px;font-weight:600;color:var(--faint)}
+.hr-card.selected .sel{color:var(--gold2)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+@media(max-width:860px){.steps{grid-template-columns:1fr 1fr}}@media(max-width:520px){.steps{grid-template-columns:1fr}}
+.step{padding:20px;background:var(--panel);border-right:1px solid var(--line)}.step:last-child{border-right:none}
+.step .n{font-family:var(--serif);color:var(--gold);font-size:20px;margin-bottom:8px}.step h3{font-size:15.5px;margin-bottom:6px}.step p{color:var(--muted);font-size:14px}
+.cats{display:flex;flex-wrap:wrap;gap:10px}.cat{border:1px solid var(--line2);background:transparent;color:var(--text);padding:10px 16px;border-radius:999px;font-size:14.5px;font-weight:500;min-height:42px}
+.cat:hover{border-color:var(--gold)}.cat.selected{background:var(--gold);border-color:var(--gold);color:var(--gold-ink);font-weight:600}
+form.setup{display:grid;gap:18px;max-width:680px}label.f{display:grid;gap:7px;font-size:14px;font-weight:600}
+label.f span.hint{font-weight:400;color:var(--faint);font-size:13px}
+input[type=text],textarea{background:var(--panel);border:1px solid var(--line2);border-radius:var(--radius-s);color:var(--text);padding:12px 14px;font-size:15.5px;font-family:inherit;width:100%}
+textarea{min-height:130px;resize:vertical;line-height:1.5}input[type=text]:focus,textarea:focus{outline:none;border-color:var(--gold)}
+.rules{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px 22px}.rules h3{font-size:15.5px;margin-bottom:10px}
+.rules ul{list-style:none;display:grid;gap:8px;color:var(--muted);font-size:14.5px}.rules li{padding-left:22px;position:relative}
+.rules li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+footer.site{border-top:1px solid var(--line);padding:34px 0 44px;color:var(--faint);font-size:14px}
+footer.site .row{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}footer.site strong{color:var(--muted)}
+.screen{display:none}.screen.active{display:block}
+.check-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}@media(max-width:820px){.check-grid{grid-template-columns:1fr}}
+.video-box{background:#000;border:1px solid var(--line2);border-radius:var(--radius);aspect-ratio:4/3;position:relative;overflow:hidden;display:grid;place-items:center}
+.video-box video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.video-box .placeholder{color:var(--faint);text-align:center;padding:24px;font-size:14.5px;position:absolute}
+.meter{display:flex;gap:3px;align-items:flex-end;height:34px;margin:14px 0 4px}.meter i{flex:1;background:var(--line2);border-radius:2px;min-height:4px}.meter i.on{background:var(--gold)}
+.status-line{font-size:14.5px;color:var(--muted);min-height:22px}.status-line.err{color:#f0a49c}.status-line.ok{color:var(--good)}
+.recovery{border:1px solid #5a4632;background:#1c1710;border-radius:var(--radius-s);padding:16px 18px;font-size:14.5px;color:#e8dcc4;display:none}
+.recovery.show{display:block}.recovery ol{margin:8px 0 0 18px;display:grid;gap:4px}
+.room{padding:18px 0 40px}.room-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.room-top .meta{color:var(--muted);font-size:14px}.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:17px}.timer.low{color:var(--warn)}
+.stage{display:grid;grid-template-columns:1fr 300px;gap:16px}@media(max-width:900px){.stage{grid-template-columns:1fr}}
+.hr-stage{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;text-align:center}
+.hr-stage .avatar{width:150px;height:150px;margin:6px auto 14px}
+.hr-stage.speaking .avatar{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--gold)}
+.hr-stage .name{font-size:19px;font-weight:700}.hr-stage .role{color:var(--gold2);font-size:13.5px;font-weight:600}
+.hr-state{color:var(--muted);font-size:14px;margin-top:8px;min-height:21px}
+.question{font-size:clamp(18px,3vw,22px);font-weight:600;line-height:1.4;max-width:640px;margin:18px auto 6px;min-height:62px}
+.hint-line{color:var(--muted);font-size:14.5px;max-width:600px;margin:0 auto}
+.captions{margin:20px auto 0;max-width:640px;background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius-s);padding:14px 16px;text-align:left;min-height:64px}
+.captions .lab{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);font-weight:700;margin-bottom:5px}
+.captions .txt{font-size:15.5px}.captions .txt .interim{color:var(--faint)}
+.controls{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px;align-items:center}
+.mic-btn{width:64px;height:64px;border-radius:50%;border:1px solid var(--line2);background:var(--panel2);color:var(--text);display:grid;place-items:center}
+.mic-btn.live{background:var(--gold);color:var(--gold-ink);border-color:var(--gold)}.mic-btn svg{width:26px;height:26px}
+.side{display:grid;gap:16px;align-content:start}
+.self-view{background:#000;border:1px solid var(--line2);border-radius:var(--radius);aspect-ratio:4/3;position:relative;overflow:hidden}
+.self-view video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.self-view .tag{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);padding:3px 9px;border-radius:6px;font-size:12.5px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px}
+.panel h3{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+.progress{height:6px;background:var(--line);border-radius:3px;overflow:hidden}.progress i{display:block;height:100%;background:var(--gold);width:0;transition:width .4s}
+.kv{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);padding:5px 0}.kv b{color:var(--text)}
+.transcript{max-height:280px;overflow:auto;display:grid;gap:12px;font-size:14px}
+.transcript .who{font-weight:700;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold2)}
+.transcript .you .who{color:var(--muted)}.transcript p{color:var(--muted)}
+.warn-banner{display:none;border:1px solid #5a4632;background:#1c1710;color:#e8dcc4;border-radius:var(--radius-s);padding:12px 16px;font-size:14.5px;margin-bottom:14px}
+.warn-banner.show{display:block}
+.joining{text-align:center;padding:90px 20px}
+.spinner{width:46px;height:46px;border:3px solid var(--line2);border-top-color:var(--gold);border-radius:50%;margin:0 auto 22px;animation:spin .9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.report-head{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin:10px 0 26px}
+.score-ring{width:132px;height:132px;flex:none}.score-ring text{fill:var(--text);font-family:var(--serif)}
+.bars{display:grid;gap:14px;flex:1;min-width:260px}
+.bar-row{display:grid;grid-template-columns:130px 1fr 44px;gap:12px;align-items:center;font-size:14.5px}
+.bar-row .track{height:8px;background:var(--line);border-radius:4px;overflow:hidden}.bar-row .track i{display:block;height:100%;background:var(--gold)}
+.qa{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);padding:20px 22px;margin-bottom:14px}
+.qa h3{font-size:16px;margin-bottom:6px}.qa .ans{color:var(--muted);font-size:14.5px;margin-bottom:12px}
+.qa .fb{font-size:14.5px;display:grid;gap:8px}.qa .fb b{color:var(--gold2)}
+.history{display:grid;gap:10px}.hist-row{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border:1px solid var(--line);border-radius:var(--radius-s);padding:13px 16px;background:var(--panel);font-size:14.5px}
+.hist-row .muted{color:var(--faint)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap nav">
+<a class="logo" href="#top"><span class="mark">I</span> InterviewPrep&nbsp;AI</a>
+<nav><a href="#how" class="hide-sm">How it works</a><a href="#history" class="hide-sm">My results</a><a class="btn small primary" href="#start">Start practice</a></nav>
+</div></header>
+<main id="top">
+<div class="screen active" id="screen-home">
+<div class="wrap hero">
+<p class="eyebrow">Live voice interview practice</p>
+<h1>Give a real interview. <em>Out loud.</em> Before the real one.</h1>
+<p class="lede">An AI HR asks you questions by voice for 10–12 minutes. You answer by speaking, like a real interview. No typing. Questions come from your category and your resume, in English with Hindi support.</p>
+<div class="hero-cta"><a class="btn primary" href="#start">Start my interview</a><a class="btn" href="#how">See how it works</a></div>
+<p class="hero-note">Free for students. Best in Chrome. Camera and mic are used only inside your browser. Nothing is recorded or uploaded.</p>
+</div>
+<section class="block" id="how"><div class="wrap">
+<h2>How it works</h2><p class="sub">Four steps. The interview itself is fully spoken, so your English and confidence improve the way they need to.</p>
+<div class="steps">
+<div class="step"><div class="n">1</div><h3>Choose your HR</h3><p>Priya or Arjun will take your interview and greet you by name.</p></div>
+<div class="step"><div class="n">2</div><h3>Pick a category</h3><p>Software, Frontend, AI Video, Data Science, HR round or English speaking.</p></div>
+<div class="step"><div class="n">3</div><h3>Speak your answers</h3><p>10 questions in about 12 minutes. Follow-ups, HR questions, camera on.</p></div>
+<div class="step"><div class="n">4</div><h3>Get your report</h3><p>Score out of 100, mistakes, and better answers in English and Hindi.</p></div>
+</div></div></section>
+<section class="block" id="start"><div class="wrap">
+<h2>Set up your interview</h2><p class="sub">Choose your interviewer first.</p>
+<div class="hr-grid" role="radiogroup" aria-label="Choose your HR interviewer">
+<button type="button" class="hr-card selected" id="hr-priya" role="radio" aria-checked="true">
+<span class="row"><span class="avatar priya" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#5b3a24"/><path d="M18 100c4-22 16-32 32-32s28 10 32 32z" fill="#3d2c1c"/><path d="M30 34c0-14 9-22 20-22s20 8 20 22c0 3-1 6-2 8 1-12-6-19-18-19S33 30 32 42c-1-2-2-5-2-8z" fill="#241610"/></svg></span>
+<span><h3>Priya Sharma</h3><span class="role">Senior HR · Female interviewer</span></span></span>
+<p>Warm and sharp. Asks clear questions, listens fully, then follows up on what you said.</p>
+<span class="sel" id="sel-priya">Selected</span></button>
+<button type="button" class="hr-card" id="hr-arjun" role="radio" aria-checked="false">
+<span class="row"><span class="avatar arjun" aria-hidden="true"><svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#7a5233"/><path d="M18 100c4-22 16-32 32-32s28 10 32 32z" fill="#23262e"/><path d="M32 36c-1-13 7-21 18-21s19 8 18 21c-2-9-8-13-18-13S34 27 32 36z" fill="#17181c"/></svg></span>
+<span><h3>Arjun Mehta</h3><span class="role">Hiring Manager · Male interviewer</span></span></span>
+<p>Direct and practical. Focuses on your work, your projects and how you think.</p>
+<span class="sel" id="sel-arjun">Tap to select</span></button>
+</div>
+<div style="height:30px"></div>
+<form class="setup" id="setup-form">
+<label class="f">Your name<input type="text" id="f-name" autocomplete="name" placeholder="Example: Mohan Rathod" required></label>
+<div style="display:grid;gap:7px"><span style="font-size:14px;font-weight:600">Interview category</span>
+<div class="cats" id="cats" role="radiogroup" aria-label="Interview category"></div></div>
+<label class="f">Your resume <span class="hint">Paste your resume text. Questions will be made from your skills and projects. Optional, but recommended.</span>
+<textarea id="f-resume" placeholder="Paste resume text here. Example: Final-year B.E. CSE (AI and ML). Skills: HTML, CSS, JavaScript, Python learning. Projects: VAULTLINE store, FlowBoard, AI mythology reels..."></textarea></label>
+<div class="rules"><h3>Interview rules — cheating is not allowed</h3><ul>
+<li>Camera stays on. Your face should be visible, like a real video interview.</li>
+<li>Answers are voice-only. There is no text box to type in.</li>
+<li>Switching tabs gives a warning. Three warnings end the interview.</li>
+<li>Copy-paste and right-click are blocked during the interview.</li>
+<li>Your integrity score is part of your final report.</li></ul></div>
+<div><button type="submit" class="btn primary" style="width:100%;padding:15px">Continue to camera &amp; mic check</button>
+<p class="hero-note" style="text-align:center">Use Chrome for the best voice experience. English aur Hindi, dono mein bol sakte ho.</p></div>
+</form></div></section>
+<section class="block" id="history"><div class="wrap">
+<h2>My results</h2><p class="sub">Your past practice interviews on this device.</p>
+<div class="history" id="history-list"><p style="color:var(--faint)">No interviews yet. Your first report will appear here.</p></div>
+</div></section>
+</div>
+
+<div class="screen" id="screen-check"><div class="wrap" style="padding:44px 20px 60px">
+<p class="eyebrow">Before we begin</p>
+<h2 style="font-size:clamp(26px,4.5vw,36px)">Camera &amp; mic check</h2>
+<p class="sub">This is a live spoken interview, so the app needs your camera and microphone.<br>
+<span lang="hi">Ye live bolne wala interview hai, isliye camera aur mic ki permission chahiye. Video kahin upload nahi hota.</span></p>
+<div class="check-grid">
+<div><div class="video-box"><video id="check-video" autoplay playsinline muted></video>
+<div class="placeholder" id="check-placeholder">Camera preview will appear here<br>after you allow permission.</div></div>
+<div class="meter" id="mic-meter" aria-hidden="true"></div>
+<p class="status-line" id="check-status">Tap the button below. Your browser will ask for permission.</p></div>
+<div style="display:grid;gap:14px;align-content:start">
+<button class="btn primary" id="btn-allow" style="padding:15px">Allow camera &amp; mic</button>
+<div class="recovery" id="recovery"><strong>Permission is blocked.</strong> Chrome is not showing the popup because this site was blocked earlier. Fix it like this:
+<ol><li>Tap the lock / tune icon in the address bar, next to the site name.</li>
+<li>Open <b>Permissions</b> (or Site settings).</li>
+<li>Set <b>Camera</b> and <b>Microphone</b> to <b>Allow</b>.</li>
+<li>Come back here and tap <b>Try again</b>.</li></ol>
+<p style="margin-top:8px" lang="hi">Address bar mein lock icon dabao, Permissions mein Camera aur Microphone ko Allow karo, phir Try again dabao.</p>
+<p style="margin-top:8px">Still stuck? Open this page directly in the Chrome app, not inside another app.</p></div>
+<button class="btn" id="btn-try-again" style="display:none">Try again</button>
+<div class="panel"><h3>Speaking language</h3>
+<div class="cats"><button type="button" class="cat selected" id="lang-en">English</button>
+<button type="button" class="cat" id="lang-hi">Hindi</button></div>
+<p style="color:var(--muted);font-size:14px;margin-top:12px">You can mix both while speaking. HR will speak in English with a Hindi hint under every question.</p>
+<button class="btn small" id="btn-hear-voice" style="margin-top:14px">Hear HR voice</button>
+<p style="color:var(--faint);font-size:13px;margin-top:10px">Voice quality depends on your phone and browser. Chrome sounds the most natural.</p></div>
+<button class="btn primary" id="btn-join" disabled style="padding:15px">Join interview</button>
+<button class="btn" id="btn-back-home">Back</button>
+</div></div></div></div>
+
+<div class="screen" id="screen-joining"><div class="joining">
+<div class="spinner" aria-hidden="true"></div><h2 id="joining-text">Your HR is joining…</h2>
+<p class="sub" style="margin:10px auto 0">Sit in good light. Keep your face in the centre of the frame.</p>
+</div></div>
+
+<div class="screen" id="screen-room"><div class="wrap room">
+<div class="warn-banner" id="warn-banner" role="alert"></div>
+<div class="room-top"><div class="meta" id="room-meta">Interview</div><div class="timer" id="timer">12:00</div></div>
+<div class="stage">
+<div class="hr-stage" id="hr-stage">
+<div class="avatar priya" id="room-avatar" aria-hidden="true"></div>
+<div class="name" id="room-hr-name">Priya Sharma</div><div class="role" id="room-hr-role">Senior HR</div>
+<div class="hr-state" id="hr-state">Connecting…</div>
+<p class="question" id="question-text"></p><p class="hint-line" id="hint-text" lang="hi"></p>
+<div class="captions" aria-live="polite"><div class="lab">You are saying</div>
+<div class="txt" id="caption-text"><span class="interim">Your words will appear here while you speak.</span></div></div>
+<div class="controls">
+<button class="mic-btn" id="btn-mic" aria-label="Microphone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 19v3"/></svg></button>
+<button class="btn primary" id="btn-done" disabled>Done speaking</button>
+<button class="btn" id="btn-skip">Skip question</button>
+<button class="btn danger" id="btn-end">End interview</button></div>
+<p class="hero-note" id="silence-note"></p>
+</div>
+<div class="side">
+<div class="self-view"><video id="room-video" autoplay playsinline muted></video><span class="tag" id="self-tag">You</span></div>
+<div class="panel"><h3>Progress</h3><div class="progress"><i id="progress-bar"></i></div>
+<div class="kv"><span>Question</span><b id="kv-q">–</b></div>
+<div class="kv"><span>Integrity score</span><b id="kv-integrity">100</b></div>
+<div class="kv"><span>Warnings</span><b id="kv-warn">0 / 3</b></div></div>
+<div class="panel"><h3>Live transcript</h3><div class="transcript" id="transcript"></div></div>
+</div></div></div></div>
+
+<div class="screen" id="screen-report"><div class="wrap" style="padding:44px 20px 60px">
+<p class="eyebrow">Interview report</p>
+<h2 id="report-title" style="font-size:clamp(26px,4.5vw,36px)">Your result</h2>
+<p class="sub" id="report-sub"></p>
+<div class="report-head">
+<svg class="score-ring" viewBox="0 0 132 132" role="img" aria-label="Overall score">
+<circle cx="66" cy="66" r="56" fill="none" stroke="#26262e" stroke-width="10"/>
+<circle id="ring-arc" cx="66" cy="66" r="56" fill="none" stroke="#c9a45c" stroke-width="10" stroke-linecap="round" transform="rotate(-90 66 66)"/>
+<text id="ring-num" x="66" y="66" text-anchor="middle" font-size="34">0</text>
+<text x="66" y="88" text-anchor="middle" font-size="12" fill="#a7a29a">out of 100</text></svg>
+<div class="bars" id="report-bars"></div></div>
+<div class="panel" style="margin-bottom:22px"><h3>Coach summary</h3>
+<p id="coach-en" style="font-size:15.5px"></p>
+<p id="coach-hi" lang="hi" style="color:var(--muted);font-size:15px;margin-top:8px"></p></div>
+<div id="report-qa"></div>
+<div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+<button class="btn primary" id="btn-again">Practice again</button>
+<a class="btn" href="#history" id="btn-history">See my results</a></div>
+</div></div>
+</main>
+<footer class="site"><div class="wrap row">
+<div><strong>InterviewPrep AI</strong> — live voice interview practice for students.</div>
+<div>Built by <strong>Mohan Rathod</strong> · <a href="https://github.com/mohanrathodmr">github.com/mohanrathodmr</a></div></div>
+<div class="wrap" style="margin-top:12px">AI practice interview. Camera and mic run only in your browser; no recording is uploaded. Voice quality depends on your device — Chrome works best.</div>
+</footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const state={hr:"priya",category:"Software Engineer",name:"",resume:"",lang:"en-IN",stream:null,audioCtx:null,analyser:null,
+questions:[],qIndex:0,answers:[],warnings:0,integrity:100,timerSec:12*60,timerId:null,recognition:null,listening:false,
+finalText:"",interimText:"",silenceTimer:null,lastSpeechAt:0,speaking:false,ended:false,startedAt:null,answerStart:0};
+const HR={
+priya:{name:"Priya Sharma",role:"Senior HR",female:true,cls:"priya",svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#5b3a24"/><path d="M18 100c4-22 16-32 32-32s28 10 32 32z" fill="#3d2c1c"/><path d="M30 34c0-14 9-22 20-22s20 8 20 22c0 3-1 6-2 8 1-12-6-19-18-19S33 30 32 42c-1-2-2-5-2-8z" fill="#241610"/></svg>'},
+arjun:{name:"Arjun Mehta",role:"Hiring Manager",female:false,cls:"arjun",svg:'<svg viewBox="0 0 100 100"><circle cx="50" cy="38" r="17" fill="#7a5233"/><path d="M18 100c4-22 16-32 32-32s28 10 32 32z" fill="#23262e"/><path d="M32 36c-1-13 7-21 18-21s19 8 18 21c-2-9-8-13-18-13S34 27 32 36z" fill="#17181c"/></svg>'}};
+const CATEGORIES=["Software Engineer","Frontend Developer","AI Video Creator","Data Science / AI-ML","HR Round","English Speaking"];
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));$(id).classList.add("active");window.scrollTo({top:0});}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+
+/* Setup */
+function selectHR(key){state.hr=key;["priya","arjun"].forEach(k=>{const card=$("hr-"+k),on=k===key;
+card.classList.toggle("selected",on);card.setAttribute("aria-checked",on?"true":"false");
+$("sel-"+k).textContent=on?"Selected":"Tap to select";});}
+$("hr-priya").addEventListener("click",()=>selectHR("priya"));
+$("hr-arjun").addEventListener("click",()=>selectHR("arjun"));
+const catsEl=$("cats");
+CATEGORIES.forEach(c=>{const b=document.createElement("button");b.type="button";
+b.className="cat"+(c===state.category?" selected":"");b.textContent=c;b.setAttribute("role","radio");
+b.setAttribute("aria-checked",c===state.category?"true":"false");
+b.addEventListener("click",()=>{state.category=c;
+catsEl.querySelectorAll(".cat").forEach(x=>{x.classList.toggle("selected",x===b);x.setAttribute("aria-checked",x===b?"true":"false");});});
+catsEl.appendChild(b);});
+$("setup-form").addEventListener("submit",e=>{e.preventDefault();
+state.name=$("f-name").value.trim();state.resume=$("f-resume").value.trim();
+if(!state.name){$("f-name").focus();return;}
+show("screen-check");setCheckStatus("Tap the button below. Your browser will ask for permission.","");});
+function setLang(lang){state.lang=lang;$("lang-en").classList.toggle("selected",lang==="en-IN");$("lang-hi").classList.toggle("selected",lang==="hi-IN");}
+$("lang-en").addEventListener("click",()=>setLang("en-IN"));
+$("lang-hi").addEventListener("click",()=>setLang("hi-IN"));
+$("btn-back-home").addEventListener("click",()=>show("screen-home"));
+
+/* TTS */
+let voices=[];
+function loadVoices(){voices=window.speechSynthesis?speechSynthesis.getVoices():[];}
+if("speechSynthesis" in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
+function pickVoice(female){if(!voices.length)loadVoices();
+const score=v=>{let s=0;const n=(v.name+" "+v.lang).toLowerCase();
+if(v.lang&&v.lang.toLowerCase().startsWith("en-in"))s+=40;else if(v.lang&&v.lang.toLowerCase().startsWith("en"))s+=15;
+if(/natural|neural|premium|enhanced/.test(n))s+=25;if(/google/.test(n))s+=12;
+if(female&&/(female|zira|priya|heera|veena|kajal|aria|jenny|samantha)/.test(n))s+=20;
+if(!female&&/(male|david|ravi|hemant|prabhat|guy|christopher)/.test(n))s+=20;return s;};
+return voices.slice().sort((a,b)=>score(b)-score(a))[0]||null;}
+function speak(text,onDone){
+if(!("speechSynthesis" in window)){onDone&&onDone();return;}
+speechSynthesis.cancel();
+const parts=text.match(/[^.!?]+[.!?]+|\S[^.!?]*$/g)||[text];let i=0;
+state.speaking=true;$("hr-stage").classList.add("speaking");
+const next=()=>{if(state.ended){state.speaking=false;return;}
+if(i>=parts.length){state.speaking=false;$("hr-stage").classList.remove("speaking");onDone&&onDone();return;}
+const u=new SpeechSynthesisUtterance(parts[i].trim());const v=pickVoice(HR[state.hr].female);
+if(v)u.voice=v;u.lang="en-IN";u.rate=0.96;u.pitch=HR[state.hr].female?1.05:0.92;
+u.onend=()=>{i++;setTimeout(next,220);};u.onerror=()=>{i++;next();};
+speechSynthesis.speak(u);};
+next();}
+$("btn-hear-voice").addEventListener("click",()=>{const hr=HR[state.hr];
+speak("Hello, I am "+hr.name+". I will take your practice interview today. Please answer by speaking, in your own words.");});
+
+/* Permission */
+function setCheckStatus(msg,cls){const el=$("check-status");el.textContent=msg;el.className="status-line "+(cls||"");}
+async function requestMedia(){
+$("recovery").classList.remove("show");$("btn-try-again").style.display="none";
+if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+setCheckStatus("Camera/mic is not supported in this browser. Please open this page in Chrome.","err");
+$("recovery").classList.add("show");return;}
+setCheckStatus("Asking for permission… please tap Allow in the browser popup.","");
+try{
+const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:{facingMode:"user"}});
+state.stream=stream;$("check-video").srcObject=stream;$("check-placeholder").style.display="none";
+startMeter(stream);setCheckStatus("Camera and mic are working. You are ready to join.","ok");
+$("btn-join").disabled=false;$("btn-allow").textContent="Camera & mic allowed";
+}catch(err){
+if(err&&err.name==="NotFoundError"){
+try{const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+state.stream=stream;startMeter(stream);state.integrity=Math.max(0,state.integrity-20);
+setCheckStatus("No camera found. You can join with mic only, but integrity score will be lower.","err");
+$("btn-join").disabled=false;return;}catch(e2){}}
+setCheckStatus("Permission was blocked. Follow the steps below, then tap Try again.","err");
+$("recovery").classList.add("show");$("btn-try-again").style.display="";}}
+$("btn-allow").addEventListener("click",requestMedia);
+$("btn-try-again").addEventListener("click",requestMedia);
+function startMeter(stream){try{
+state.audioCtx=new (window.AudioContext||window.webkitAudioContext)();
+const src=state.audioCtx.createMediaStreamSource(stream);
+state.analyser=state.audioCtx.createAnalyser();state.analyser.fftSize=256;src.connect(state.analyser);
+const meter=$("mic-meter");
+if(!meter.children.length){for(let i=0;i<28;i++)meter.appendChild(document.createElement("i"));}
+const data=new Uint8Array(state.analyser.frequencyBinCount);
+const tick=()=>{if(!state.analyser)return;state.analyser.getByteFrequencyData(data);
+const bars=meter.children;
+for(let i=0;i<bars.length;i++){const v=data[Math.floor(i/bars.length*data.length*0.7)]/255;
+bars[i].style.height=(4+v*30)+"px";bars[i].className=v>0.08?"on":"";}
+requestAnimationFrame(tick);};tick();}catch(e){}}
+
+/* Question bank */
+const BANK={
+"Software Engineer":[
+{q:"Tell me about a project you built. What problem did it solve, and what was your role?",h:"Apna ek project batao. Problem kya thi, aur tumhara kaam kya tha?",k:["project","built","problem","role","users"]},
+{q:"Which programming language are you most comfortable with, and why?",h:"Konsi programming language sabse achhi aati hai, aur kyun?",k:["language","python","javascript","java","comfortable"]},
+{q:"How do you debug your code when something is not working?",h:"Code kaam na kare to galti kaise dhundte ho?",k:["debug","error","console","test","step"]},
+{q:"What is the difference between frontend and backend? Give one example of each.",h:"Frontend aur backend mein kya farak hai? Ek-ek example do.",k:["frontend","backend","server","database","user"]}],
+"Frontend Developer":[
+{q:"Tell me about a website or page you built. What made it look premium?",h:"Ek website batao jo tumne banayi. Premium kya banaya use?",k:["design","layout","css","responsive","user"]},
+{q:"How do you make a website work well on mobile and desktop both?",h:"Website mobile aur desktop dono par achhi kaise chalegi?",k:["responsive","media","mobile","flex","grid"]},
+{q:"What is the difference between HTML, CSS and JavaScript?",h:"HTML, CSS aur JavaScript mein kya farak hai?",k:["html","css","javascript","structure","style"]},
+{q:"A button click is not working on your page. How will you find the problem?",h:"Button kaam nahi kar raha. Problem kaise dhundoge?",k:["console","error","event","debug","inspect"]}],
+"AI Video Creator":[
+{q:"Tell me about your best AI video or reel. How did you make it, step by step?",h:"Apni best AI video batao. Step by step kaise banayi?",k:["story","prompt","character","edit","views"]},
+{q:"Which AI tools do you use, and what do you use each tool for?",h:"Konsa AI tool kis kaam ke liye use karte ho?",k:["flow","higgsfield","gemini","capcut","tool"]},
+{q:"How do you keep the same character face consistent in every shot?",h:"Har shot mein character ka face same kaise rakhte ho?",k:["reference","same","face","prompt","check"]},
+{q:"Your reel is not getting views. What will you change first?",h:"Reel par views nahi aa rahe. Pehle kya badloge?",k:["hook","first","caption","thumbnail","audience"]}],
+"Data Science / AI-ML":[
+{q:"Tell me about an AI or data project you have done or studied.",h:"Ek AI ya data project batao jo kiya ya padha hai.",k:["data","model","project","result","learn"]},
+{q:"What is machine learning, in simple words? Give one daily-life example.",h:"Machine learning simple shabdon mein kya hai? Ek example do.",k:["data","learn","pattern","predict","example"]},
+{q:"What is the difference between training data and testing data?",h:"Training data aur testing data mein kya farak hai?",k:["train","test","model","accuracy","new"]},
+{q:"How will you explain a model result to a non-technical person?",h:"Model ka result non-technical aadmi ko kaise samjhaoge?",k:["simple","example","result","explain","business"]}],
+"HR Round":[
+{q:"Tell me about yourself in one minute.",h:"Ek minute mein apne baare mein batao.",k:["student","study","skills","goal","work"]},
+{q:"Why do you want this internship or job?",h:"Ye internship ya job kyun chahiye tumhe?",k:["learn","grow","company","work","future"]},
+{q:"What are your strengths and one weakness?",h:"Tumhari strength aur ek weakness batao.",k:["strength","weakness","improve","work","learn"]},
+{q:"Where do you see yourself in five years?",h:"Paanch saal mein khud ko kahan dekhte ho?",k:["years","grow","engineer","skills","goal"]}],
+"English Speaking":[
+{q:"Introduce yourself in English. Your name, your study and your goal.",h:"English mein intro do. Naam, padhai aur goal.",k:["name","study","student","goal","become"]},
+{q:"Describe your daily routine in English.",h:"Apna roz ka din English mein batao.",k:["morning","study","work","evening","day"]},
+{q:"Tell me about your favourite project or hobby, in English.",h:"Apna favourite project ya hobby English mein batao.",k:["project","like","because","learn","time"]},
+{q:"Why is English important for your career?",h:"English tumhare career ke liye kyun zaroori hai?",k:["english","job","speak","confidence","future"]}]};
+const HR_EXTRA=[
+{q:"Tell me about a failure or a difficult time. What did you learn from it?",h:"Ek failure ya mushkil time batao. Usse kya seekha?",k:["learn","mistake","improve","time","work"]},
+{q:"If your team member disagrees with you, how will you handle it?",h:"Team member tumse agree na kare to kya karoge?",k:["listen","talk","team","respect","solution"]},
+{q:"Why should we hire you?",h:"Hum tumhe kyun hire karein?",k:["work","learn","hard","skills","best"]},
+{q:"Are you ready to relocate for work? And what salary do you expect as a fresher?",h:"Kaam ke liye dusre sheher jaane ko ready ho? Salary kitni expect karte ho?",k:["ready","relocate","salary","learn","grow"]}];
+function resumeQuestions(){
+const r=state.resume.toLowerCase();const out=[];
+const skills=["python","javascript","html","css","react","node","express","sql","java","capcut","higgsfield","gemini","flow","machine learning","ai","github"];
+const found=skills.filter(s=>r.includes(s));
+if(found.length)out.push({q:"Your resume mentions "+found.slice(0,3).join(", ")+". Tell me how you have used "+found[0]+" in real work.",h:"Resume mein "+found[0]+" likha hai. Real kaam mein kaise use kiya?",k:found.slice(0,4)});
+const proj=r.match(/(vaultline|flowboard|camtrack|interviewprep|reels?|course|store|tracker|website|app)/g);
+if(proj&&proj.length)out.push({q:"I saw your project work in your resume. Which project are you most proud of, and what was the hardest part?",h:"Resume mein project dekha. Sabse achha project konsa hai, sabse mushkil hissa kya tha?",k:["project","hard","built","learn","problem"]});
+if(r.includes("intern"))out.push({q:"Tell me about your internship experience. What did you actually deliver?",h:"Internship mein asal mein kya banaya ya deliver kiya?",k:["internship","deliver","built","learn","work"]});
+return out;}
+function buildQuestions(){
+const firstName=state.name.split(" ")[0];
+const cat=BANK[state.category]||BANK["Software Engineer"];
+const rq=resumeQuestions();
+const qs=[];
+qs.push({q:"Hello "+firstName+", welcome. Please introduce yourself in one minute.",h:"Ek minute mein apna intro do. Naam, padhai, skills aur goal.",k:["name","study","student","skills","goal"],stage:"Opening"});
+if(rq[0])qs.push(Object.assign({},rq[0],{stage:"Resume"}));
+qs.push(Object.assign({},cat[0],{stage:"Category"}));
+if(rq[1])qs.push(Object.assign({},rq[1],{stage:"Resume"}));
+qs.push(Object.assign({},cat[1],{stage:"Category"}));
+qs.push(Object.assign({},cat[2],{stage:"Category"}));
+qs.push(Object.assign({},HR_EXTRA[0],{stage:"HR"}));
+qs.push(Object.assign({},cat[3],{stage:"Category"}));
+qs.push(Object.assign({},HR_EXTRA[1],{stage:"HR"}));
+qs.push(Object.assign({},HR_EXTRA[2],{stage:"HR"}));
+qs.push(Object.assign({},HR_EXTRA[3],{stage:"HR"}));
+qs.push({q:"That is all from my side. Do you have any questions for us?",h:"Meri taraf se ho gaya. Tumhara koi sawal hai humse?",k:["question","learn","team","work","thank"],stage:"Closing"});
+if(qs.length>10){const last=qs[qs.length-1];return qs.slice(0,9).concat([last]);}return qs;}
+</script>
+<script>
+/* Interview flow */
+$("btn-join").addEventListener("click",()=>{
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR){setCheckStatus("Voice answers need Chrome. Please open this page in the Chrome app. There is no text option, by design.","err");
+$("recovery").classList.add("show");return;}
+show("screen-joining");
+$("joining-text").textContent=HR[state.hr].name+" is joining…";
+setTimeout(startInterview,1800);});
+function startInterview(){
+state.questions=buildQuestions();state.qIndex=0;state.answers=[];state.warnings=0;
+state.integrity=state.stream&&state.stream.getVideoTracks().length?100:80;
+state.timerSec=12*60;state.ended=false;state.startedAt=Date.now();
+const hr=HR[state.hr];
+$("room-avatar").className="avatar "+hr.cls;$("room-avatar").innerHTML=hr.svg;
+$("room-hr-name").textContent=hr.name;$("room-hr-role").textContent=hr.role;
+$("room-meta").textContent=state.category+" · "+state.name;
+$("self-tag").textContent=state.name;
+if(state.stream)$("room-video").srcObject=state.stream;
+$("transcript").innerHTML="";updateIntegrity();
+show("screen-room");
+startTimer();enableAntiCheat();
+askQuestion(true);}
+function startTimer(){
+clearInterval(state.timerId);
+const render=()=>{const m=Math.floor(state.timerSec/60),s=state.timerSec%60;
+$("timer").textContent=m+":"+(s<10?"0":"")+s;
+$("timer").classList.toggle("low",state.timerSec<=120);};
+render();
+state.timerId=setInterval(()=>{state.timerSec--;render();
+if(state.timerSec<=0){finishInterview("Time is up.");}},1000);}
+function updateIntegrity(){
+$("kv-integrity").textContent=state.integrity;
+$("kv-warn").textContent=state.warnings+" / 3";}
+function addTranscript(who,text,you){
+const d=document.createElement("div");if(you)d.className="you";
+d.innerHTML='<div class="who">'+esc(who)+'</div><p>'+esc(text)+'</p>';
+$("transcript").appendChild(d);$("transcript").scrollTop=1e6;}
+const REACTIONS=["Good. Thank you.","Okay, I see.","Interesting. Thank you for that.","Right. Let us move ahead.","Good, that gives me a clear picture."];
+function askQuestion(first){
+if(state.ended)return;
+const q=state.questions[state.qIndex];
+if(!q){finishInterview();return;}
+$("kv-q").textContent=(state.qIndex+1)+" / "+state.questions.length;
+$("progress-bar").style.width=(state.qIndex/state.questions.length*100)+"%";
+$("question-text").textContent=q.q;
+$("hint-text").textContent=q.h||"";
+$("caption-text").innerHTML='<span class="interim">Listen to the question. Mic will open after that.</span>';
+$("btn-done").disabled=true;$("silence-note").textContent="";
+$("hr-state").textContent=HR[state.hr].name+" is asking…";
+addTranscript(HR[state.hr].name,q.q,false);
+const spoken=first?("Hello "+state.name.split(" ")[0]+", I am "+HR[state.hr].name+". Welcome to your practice interview. I will ask you ten questions. Please answer by speaking. Let us begin. "+q.q):q.q;
+speak(spoken,()=>{if(!state.ended)startListening();});}
+function startListening(){
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!SR||state.ended)return;
+stopRecognition();
+state.finalText="";state.interimText="";state.answerStart=Date.now();state.lastSpeechAt=Date.now();
+const rec=new SR();state.recognition=rec;
+rec.lang=state.lang;rec.continuous=true;rec.interimResults=true;
+rec.onresult=e=>{
+state.lastSpeechAt=Date.now();
+let interim="";
+for(let i=e.resultIndex;i<e.results.length;i++){
+const t=e.results[i][0].transcript;
+if(e.results[i].isFinal)state.finalText+=t+" ";else interim+=t;}
+state.interimText=interim;renderCaption();};
+rec.onerror=e=>{
+if(e.error==="not-allowed"||e.error==="service-not-allowed"){
+$("hr-state").textContent="Microphone is blocked. Allow mic permission and tap the mic button.";
+$("btn-mic").classList.remove("live");state.listening=false;}};
+rec.onend=()=>{if(state.listening&&!state.ended){try{rec.start();}catch(e){}}};
+try{rec.start();state.listening=true;$("btn-mic").classList.add("live");
+$("hr-state").textContent="Listening… speak now.";
+$("silence-note").textContent="Speak in English or Hindi. Tap Done speaking when you finish.";
+renderCaption();startSilenceWatch();}
+catch(e){$("hr-state").textContent="Mic could not start. Tap the mic button to try again.";}}
+function renderCaption(){
+const txt=(state.finalText||"").trim();
+$("caption-text").innerHTML=(txt?esc(txt)+" ":"")+(state.interimText?'<span class="interim">'+esc(state.interimText)+'</span>':(txt?"":'<span class="interim">Listening…</span>'));
+$("btn-done").disabled=!(txt||state.interimText.trim());}
+function startSilenceWatch(){
+clearInterval(state.silenceTimer);
+state.silenceTimer=setInterval(()=>{
+if(!state.listening||state.ended)return;
+const words=(state.finalText+" "+state.interimText).trim().split(/\s+/).filter(Boolean).length;
+const silentFor=Date.now()-state.lastSpeechAt;
+if(words>=3&&silentFor>4500){submitAnswer();}
+else if(words===0&&silentFor>25000){$("silence-note").textContent="I cannot hear you. Please speak, or tap Skip question.";}
+},500);}
+function stopRecognition(){
+state.listening=false;clearInterval(state.silenceTimer);
+if(state.recognition){try{state.recognition.onend=null;state.recognition.stop();}catch(e){}state.recognition=null;}
+$("btn-mic").classList.remove("live");}
+function submitAnswer(skipped){
+if(state.ended)return;
+const text=skipped?"":(state.finalText+" "+state.interimText).trim();
+stopRecognition();
+const q=state.questions[state.qIndex];
+state.answers.push({q:q.q,h:q.h,k:q.k||[],stage:q.stage,a:text,skipped:!!skipped,
+seconds:Math.round((Date.now()-state.answerStart)/1000)});
+addTranscript(state.name||"You",skipped?"(Skipped)":(text||"(No answer heard)"),true);
+state.qIndex++;
+$("progress-bar").style.width=(state.qIndex/state.questions.length*100)+"%";
+if(state.qIndex>=state.questions.length){finishInterview();return;}
+$("hr-state").textContent=HR[state.hr].name+" is thinking…";
+const reaction=skipped?"Okay, no problem. Let us try the next one.":REACTIONS[Math.floor(Math.random()*REACTIONS.length)];
+setTimeout(()=>{if(state.ended)return;
+speak(reaction,()=>{if(!state.ended)setTimeout(()=>askQuestion(false),350);});},700);}
+$("btn-done").addEventListener("click",()=>submitAnswer(false));
+$("btn-skip").addEventListener("click",()=>submitAnswer(true));
+$("btn-mic").addEventListener("click",()=>{if(!state.listening&&!state.speaking)startListening();});
+$("btn-end").addEventListener("click",()=>finishInterview("You ended the interview."));
+
+/* Anti-cheating */
+let antiCheatOn=false;
+function enableAntiCheat(){
+if(antiCheatOn)return;antiCheatOn=true;
+document.addEventListener("visibilitychange",()=>{
+if(document.hidden&&!state.ended&&$("screen-room").classList.contains("active")){
+state.warnings++;state.integrity=Math.max(0,state.integrity-15);updateIntegrity();
+const b=$("warn-banner");
+b.textContent="Warning "+state.warnings+" of 3: you left the interview tab. In a real interview this ends your chance. Stay on this screen.";
+b.classList.add("show");
+if(state.warnings>=3)finishInterview("Interview ended: three tab-switch warnings.");}});
+document.addEventListener("copy",e=>{if($("screen-room").classList.contains("active"))e.preventDefault();});
+document.addEventListener("paste",e=>{if($("screen-room").classList.contains("active"))e.preventDefault();});
+document.addEventListener("contextmenu",e=>{if($("screen-room").classList.contains("active"))e.preventDefault();});}
+
+/* Scoring */
+function scoreAnswer(item){
+const a=(item.a||"").toLowerCase();
+const words=a.split(/\s+/).filter(Boolean);
+if(item.skipped||words.length===0)return{score:0,fb:"No answer was given.",fbHi:"Jawab nahi diya gaya.",mistake:"Skipping loses easy marks. Even a short honest answer is better.",better:"Start with one simple line: what you know, then one example."};
+let s=35;
+s+=Math.min(25,words.length*0.7);
+const hits=(item.k||[]).filter(k=>a.includes(k.toLowerCase())).length;
+s+=Math.min(25,hits*7);
+if(/\b(because|example|first|then|so|but|when)\b/.test(a))s+=8;
+if(words.length>140)s-=6;
+s=Math.max(5,Math.min(96,Math.round(s)));
+const fb=s>=75?"Clear answer with relevant points.":s>=55?"Good start. Add one concrete example to make it strong.":"Answer is too short or off-point. Use: point, example, result.";
+const fbHi=s>=75?"Jawab saaf hai aur point par hai.":s>=55?"Achhi shuruaat hai. Ek real example jodo.":"Jawab chhota hai. Pehle point, phir example, phir result bolo.";
+const mistake=words.length<25?"Answer was very short. Interviewers want 4-6 lines, not one line.":hits===0?"Key points of the question were missing. Listen to the question words and use them.":"Keep sentences short and finish with a result or learning.";
+const better="Use this shape: direct answer first, one real example from your work, and what you learned or delivered.";
+return{score:s,fb,fbHi,mistake,better};}
+function finishInterview(reason){
+if(state.ended)return;state.ended=true;
+stopRecognition();clearInterval(state.timerId);
+if("speechSynthesis" in window)speechSynthesis.cancel();
+const scored=state.answers.map(a=>Object.assign({},a,scoreAnswer(a)));
+const avg=scored.length?scored.reduce((t,x)=>t+x.score,0)/scored.length:0;
+const totalWords=scored.reduce((t,x)=>t+(x.a||"").split(/\s+/).filter(Boolean).length,0);
+const communication=Math.round(Math.min(96,avg+ (totalWords>500?6:totalWords>250?2:-4)));
+const technical=Math.round(Math.min(96,avg+2));
+const confidence=Math.round(Math.min(96,avg+(state.warnings===0?5:-state.warnings*6)));
+const english=Math.round(Math.min(96,avg+(state.lang==="en-IN"?3:-2)));
+const overall=Math.max(0,Math.min(100,Math.round((communication+technical+confidence+english)/4*0.9+state.integrity*0.1)));
+renderReport({overall,communication,technical,confidence,english,integrity:state.integrity,scored,reason});
+saveHistory(overall);
+show("screen-report");}
+function renderReport(r){
+$("report-title").textContent=r.overall>=70?"Strong practice, "+state.name.split(" ")[0]:r.overall>=50?"Good effort, "+state.name.split(" ")[0]:"Keep practicing, "+state.name.split(" ")[0];
+$("report-sub").textContent=state.category+" · HR: "+HR[state.hr].name+" · "+r.scored.length+" questions answered"+(r.reason?" · "+r.reason:"");
+$("ring-num").textContent=r.overall;
+const circ=2*Math.PI*56;
+$("ring-arc").setAttribute("stroke-dasharray",circ);
+$("ring-arc").setAttribute("stroke-dashoffset",circ*(1-r.overall/100));
+const rows=[["Communication",r.communication],["Technical",r.technical],["Confidence",r.confidence],["English",r.english],["Integrity",r.integrity]];
+$("report-bars").innerHTML=rows.map(x=>'<div class="bar-row"><span>'+x[0]+'</span><span class="track"><i style="width:'+x[1]+'%"></i></span><b>'+x[1]+'</b></div>').join("");
+$("coach-en").textContent=r.overall>=70?"You answered with structure and examples. Now polish: shorter sentences, and end every answer with a result.":
+r.overall>=50?"Your base is ready. The fastest improvement: answer in 4-6 lines, always with one real example from your work.":
+"Do not worry about perfect English. Speak daily for 15 minutes: point, example, result. Your score will rise fast.";
+$("coach-hi").textContent=r.overall>=70?"Jawab structure mein hai. Ab har jawab ke end mein result bolo.":
+r.overall>=50?"Base ready hai. Har jawab 4-6 line ka rakho, ek real example ke saath.":
+"Perfect English ki chinta mat karo. Roz 15 minute bolo: point, example, result. Score jaldi badhega.";
+$("report-qa").innerHTML=r.scored.map((x,i)=>
+'<div class="qa"><h3>Q'+(i+1)+'. '+esc(x.q)+' <span style="color:var(--gold2)">('+x.score+'/100)</span></h3>'+
+'<p class="ans">You said: '+esc(x.a||"(skipped)")+'</p>'+
+'<div class="fb"><span><b>Feedback:</b> '+esc(x.fb)+' <span lang="hi">'+esc(x.fbHi)+'</span></span>'+
+'<span><b>Mistake to fix:</b> '+esc(x.mistake)+'</span>'+
+'<span><b>Better answer shape:</b> '+esc(x.better)+'</span></div></div>').join("")||
+'<p style="color:var(--muted)">No answers were recorded.</p>';}
+function saveHistory(overall){
+try{const key="interviewprep-history";
+const list=JSON.parse(localStorage.getItem(key)||"[]");
+list.unshift({date:new Date().toISOString(),name:state.name,category:state.category,hr:HR[state.hr].name,score:overall});
+localStorage.setItem(key,JSON.stringify(list.slice(0,20)));renderHistory();}catch(e){}}
+function renderHistory(){
+try{const list=JSON.parse(localStorage.getItem("interviewprep-history")||"[]");
+if(!list.length)return;
+$("history-list").innerHTML=list.map(x=>{
+const d=new Date(x.date);
+return '<div class="hist-row"><span><b>'+esc(x.score)+'/100</b> · '+esc(x.category)+' · with '+esc(x.hr)+'</span><span class="muted">'+d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+'</span></div>';}).join("");
+}catch(e){}}
+renderHistory();
+$("btn-again").addEventListener("click",()=>{state.ended=false;show("screen-home");document.getElementById("start").scrollIntoView();});
+$("btn-history").addEventListener("click",()=>{show("screen-home");setTimeout(()=>document.getElementById("history").scrollIntoView(),50);});
+</script>
+</body>
+</html>
