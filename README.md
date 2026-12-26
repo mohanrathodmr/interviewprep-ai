@@ -1,44 +1,36 @@
 # InterviewPrep AI
 
-Live voice interview practice for students. An AI HR asks questions by voice for 10–12 minutes, and you answer by speaking — no typing, like a real interview.
+A free, browser-based interview practice tool for students, built and maintained by Mohan Rathod, a final-year B.E. CSE (AI & ML) student.
 
 **Live demo:** https://mohanrathodmr.github.io/interviewprep-ai/
 
+## Why this exists
+Many students, especially from non-metro colleges, get very little mock-interview practice before placements. InterviewPrep AI lets any student practise speaking answers out loud, for free, from a phone or laptop browser - no account and no payment.
+
 ## Features
+- Choose a male or female HR interviewer
+- Category-wise questions, resume-based questions, and HR questions
+- Live voice answers using the browser microphone (no typing answers)
+- Anti-cheating checks during the session, such as tab-switch warnings
+- Scored report at the end so students can see where to improve
 
-- Choose your interviewer: Priya Sharma (female HR) or Arjun Mehta (male hiring manager)
-- 6 categories: Software Engineer, Frontend Developer, AI Video Creator, Data Science / AI-ML, HR Round, English Speaking
-- Paste your resume — questions are personalized from your skills and projects
-- Voice-only answers with live captions (English + Hindi), HR reactions and follow-up questions
-- Additional HR questions: strengths, failure, teamwork, why hire you, 5-year plan, relocation, salary
-- Anti-cheating: camera preview, tab-switch warnings (3 ends the interview), copy-paste/right-click blocked, integrity score
-- Score report out of 100: communication, technical, confidence, English — with per-question feedback, mistakes and better answers in English + Hindi
-- Practice history saved on your device
+## Tech stack
+- HTML, CSS, and JavaScript (single-page static app)
+- Browser Web Speech APIs for voice input/output
+- Hosted free on GitHub Pages
 
-## How to use
+## How to run locally
+1. Clone this repository: `git clone https://github.com/mohanrathodmr/interviewprep-ai.git`
+2. Open `index.html` in Chrome, or serve the folder with any static server.
+3. Allow camera and microphone permission when the browser asks.
 
-1. Open the live link in **Chrome** (voice works best there).
-2. Choose your HR, enter your name, pick a category, paste your resume.
-3. Allow camera & mic when asked.
-4. Speak your answers. Tap **Done speaking** or pause and the answer is sent.
+## Known limitations
+- Voice quality depends on the browser's built-in speech synthesis and can sound robotic on some devices.
+- Camera/microphone features need a browser that supports them and user permission.
+- Question quality and scoring are being improved over time; feedback via issues is welcome.
 
-Camera and mic run only inside your browser. Nothing is recorded or uploaded.
+## Contributing
+See [CONTRIBUTING.md](CONTRIBUTING.md). Bug reports and new interview questions are especially welcome.
 
-## Tech
-
-Single-file HTML/CSS/JavaScript. Web Speech API (`speechSynthesis` + `SpeechRecognition`), `getUserMedia`, localStorage. No backend, no build step.
-
-## Run locally
-
-Open `index.html` in Chrome, or serve the folder:
-
-```bash
-npx serve .
-```
-
-Note: camera/mic need a secure context (https or localhost).
-
-## Author
-
-Built by **Mohan Rathod** — final-year B.E. CSE (AI & ML), SSPMCOE Kankavli.
-GitHub: https://github.com/mohanrathodmr
+## License
+MIT - see [LICENSE](LICENSE). Students and colleges may use and adapt it for free practice.
